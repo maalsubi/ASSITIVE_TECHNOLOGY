@@ -36,7 +36,7 @@ The web separation keeps the original in-plane X/Z coordinates and moves the upp
 | `WATCH large-detail-b` | 35 | Larger visible detail; exact role unverified |
 | `WATCH enclosure` | 97 | Housing with attachment lugs |
 
-The supplied STEP **does not contain a separate strap solid**. The website therefore displays the actual housing and board without inventing a strap. The two-watch finale uses two instances of this same GLB. Separation follows the source layer normal and preserves the other source coordinates; it is illustrative.
+The supplied STEP **does not contain a separate strap solid**. The website therefore displays the actual housing and board without inventing a strap. The final stage shows one instance of this GLB. Separation follows the source layer normal and preserves the other source coordinates; it is illustrative.
 
 Open Cascade's analytic bounding box for watch solids 32/33 extends farther along Z than their actual tessellated triangles. The manifest includes both values; the displayed GLB and comparison use the tessellated coordinates. Blender rendered the assembled watch from the STL assembly, and the browser showed the same enclosure, board and lugs in the assembled GLB before and after reassembly.
 

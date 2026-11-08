@@ -1,0 +1,56 @@
+:root { color:#20242a; background:#fff; color-scheme:light; --muted:#606873; --border:#dfe2e5; }
+body, main { background:#fff; color:#20242a; }
+p { color:#606873; }
+.navigation, .navigation.scrolled { background:#fffffff2; border-color:#e5e7e9; color:#20242a; }
+.navigation nav > a { color:#353b42; }
+.menu-toggle { color:#20242a; }
+.product-home, .product-story, .product-story--watch, .system-story, .about-contact { background:#f8f9fa; color:#20242a; border-color:#e1e4e7; }
+.product-home { background:radial-gradient(ellipse at 78% 50%,#e4e8eb,#fafafa 65%); }
+.product-home::before { color:#20242a08; }
+.product-home__copy .eyebrow, .product-home__module-label, .product-home__watch-label, .product-home__scroll { color:#424a53; }
+.button.secondary { color:#242a30; border-color:#aab0b6; }
+.product-story__stage, .product-story--watch .product-story__stage { border:0; background:transparent; }
+.product-story__stage-index, .product-story__rail article.is-active h3 { color:#20242a; }
+.product-story__rail article:not(.is-active) h3 { color:#707780; }
+.product-story__rail article, .product-story__note, .system-story__steps, .system-story__steps button, .system-story__disclosure { border-color:#dce0e4; }
+.product-story__controls { border:0; background:#edf0f2d9; }
+.product-story__controls button { color:#252b31; border-color:#d2d6da; }
+.product-story__controls span, .product-story__source, .product-story__count { color:#626b74; }
+.product-story__progress { background:#d5d9dc; }
+.cad-viewer__placeholder { background:#f8f9fa; }
+.cad-viewer__placeholder span { color:#444; }
+.system-story__steps button { color:#343a41; }
+.system-story__steps button[aria-selected="true"] { color:white; }
+.system-story__visual { background:transparent; border:0; }
+.system-story__module > span, .system-story__watch > span { color:#343b42; }
+.system-story__module.is-active, .system-story__watch.is-active { filter:drop-shadow(0 0 14px #e5232b66); animation:tsi-vibrate .18s linear infinite; }
+@keyframes tsi-vibrate { 25% { translate:2px 0; } 75% { translate:-2px 0; } }
+.system-story__direction button { background:#f2f3f4; color:#252a30; border-color:#d7dade; }
+.system-story__direction button[aria-pressed="true"] { background:#fae7e8; color:#8b1820; }
+.system-story__result { color:#a51e27; }
+.about-contact__brand { border-color:#e0e3e6; background:#f5f6f7; }
+.about-contact__specs, .about-contact .contact { background:#f4f5f6; border-color:#dfe2e5; }
+.about-contact__specs th, .about-contact__specs td { border-color:#d9dde0; }
+.about-contact__specs td { color:#606873; }
+.about-contact .contact label { color:#252a30; font-size:14px; }
+.about-contact .contact input, .about-contact .contact textarea { color:#20242a; background:#fff; border-color:#cdd2d7; font-size:15px; }
+footer { background:#fff; color:#252a30; border-color:#dfe2e5; }
+.footer-links { color:#535b64; }
+.footer-links a:hover { color:#ae1c25; }
+.footer-bottom { border-color:#dfe2e5; color:#626a72; }
+@media(max-width:800px) { .product-story__sticky, .product-story--watch .product-story__sticky { background:#f8f9fa; } .system-story__direction { grid-template-columns:1fr 1fr; } }
+@media(max-width:999px) { .navigation nav, .navigation nav.open { background:#fff; border-color:#ddd; } }
+@media(prefers-reduced-motion:reduce) { .system-story__module.is-active, .system-story__watch.is-active { animation:none; } }
+header.navigation, header.navigation.scrolled { background:#ffffffef; color:#20242a; border-color:#e2e4e7; }
+header.navigation nav > a, header.navigation nav > a[aria-current] { color:#30363d; }
+header.navigation nav > a:hover { color:#a51e27; }
+header.navigation .nav-cta, header.navigation .menu-toggle { color:#30363d; }
+.system-story__steps { grid-template-columns:repeat(4,1fr); }
+.system-story__visual .system-story__watch--left { left:3%; }
+.system-story__visual .system-story__module { inset:8% 5% 10% 38%; }
+.directional-explanation { display:grid; grid-template-columns:1fr 1fr; gap:48px; margin-top:52px; padding-top:30px; border-top:1px solid #dce0e4; }
+.directional-explanation p { max-width:470px; font-size:15px; }
+.directional-explanation strong { font-size:11px; letter-spacing:.12em; color:#a51e27; }
+@media(max-width:700px) { .directional-explanation { grid-template-columns:1fr; gap:28px; } }
+.contact .field-error, .contact .form-status.error { color:#a51e27; }
+.contact .form-status.success { color:#236047; }

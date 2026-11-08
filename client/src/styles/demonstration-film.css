@@ -1,0 +1,9 @@
+.demonstration-film video { display:block; width:100%; aspect-ratio:16/9; object-fit:contain; background:#e9ecef; margin-top:20px; }
+.demonstration-film__status { display:flex; flex-wrap:wrap; gap:14px; align-items:center; margin-top:45px; font-size:11px; color:#59616a; }
+.demonstration-film__status strong { color:#b21e28; letter-spacing:.12em; }
+.demonstration-film__controls { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:18px; }
+.demonstration-film__controls button { background:#fff; border:1px solid #cbd0d5; color:#242a31; font-size:10px; letter-spacing:.1em; padding:13px 18px; }
+.demonstration-film__controls button:first-child { background:#bd2530; color:white; border-color:#bd2530; }
+.demonstration-film__controls span, .demonstration-film__note { font-size:11px; color:#606873; }
+.demonstration-film__note { margin-top:24px; max-width:850px; }
+@media(max-width:700px) { .demonstration-film__status { margin-top:30px; } .demonstration-film__controls button { padding:12px; } }

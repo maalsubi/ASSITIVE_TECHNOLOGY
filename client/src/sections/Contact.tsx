@@ -1,7 +1,9 @@
 import { useState } from "react";
 import { ArrowUpRight, LoaderCircle, CheckCircle2 } from "lucide-react";
 import { contactSchema } from "../../../shared/contact";
-import { Heading } from "./Story";
+function Heading({ number, label, children }: { number: string; label: string; children: React.ReactNode }) {
+  return <div className="section-heading"><span className="eyebrow"><span className="red">{number}</span> / {label}</span><h2>{children}</h2></div>;
+}
 export default function Contact() {
   const [errors, setErrors] = useState<Record<string, string[] | undefined>>(
     {},

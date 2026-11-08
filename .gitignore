@@ -23,3 +23,5 @@ blender/renders/cinematic-frames/
 blender/*.blend1
 blender/models/einar_v1.zip
 blender/models/human_base_meshes_bundle.blend
+
+blender/renders/tsi-demonstration/

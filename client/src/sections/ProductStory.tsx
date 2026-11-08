@@ -10,15 +10,15 @@ const content = {
     number: "02",
     eyebrow: "ASSISTIVE MODULE / TSI REV3",
     title: <>ANATOMY OF AN <em>IDEA.</em></>,
-    intro: "The supplied handle assembly, viewed from its exterior through its actual CAD layers.",
+    intro: "Explore the assistive module, from its sculpted exterior to the electronics within.",
     count: "314 SOURCE SOLIDS · 7 WEB GROUPS",
     stages: [
-      ["COMPLETE REVEAL", "The STEP-derived assistive module in its source assembly position."],
-      ["EXTERIOR", "Rotate around the enclosure and inspect its openings, grip and visible fastener geometry."],
-      ["ASSEMBLY", "The housing and boards separate along the board normal while retaining their original alignment."],
-      ["PCB", "Move closer to the two boards and the electronic shapes present in the source file."],
-      ["DETAIL", "Inspect the visible packages. Electrical roles require a schematic or bill of materials."],
-      ["REASSEMBLED", "Each group returns to its exact source position."],
+      ["COMPLETE REVEAL", "Discover the complete assistive module."],
+      ["EXTERIOR", "Explore the grip, enclosure and exterior details."],
+      ["ASSEMBLY", "Look inside the module and explore how its parts come together."],
+      ["PCB", "Take a closer look at the circuit boards."],
+      ["DETAIL", "Explore the finer details of the internal assembly."],
+      ["REASSEMBLED", "See the complete module come together again."],
     ],
     note: "STEP geometry is authentic. Separation paths are presentation motions inferred from the layer orientation; they are not assembly instructions.",
   },
@@ -27,15 +27,15 @@ const content = {
     number: "03",
     eyebrow: "WEARABLE WATCH / TSI WRIST BAND",
     title: <>A SIGNAL AT <em>THE WRIST.</em></>,
-    intro: "A second, independent deep dive built from the supplied wearable STEP assembly.",
+    intro: "Explore the single wearable, inside and out.",
     count: "98 SOURCE SOLIDS · 6 WEB GROUPS",
     stages: [
-      ["WATCH REVEAL", "The supplied housing and PCB are shown in their original assembly positions."],
-      ["EXTERIOR", "Inspect the enclosure, visible openings and attachment lugs. No separate strap solid is present in this STEP file."],
-      ["ASSEMBLY", "The actual enclosure and board geometry separate along their common assembly normal."],
-      ["ELECTRONICS", "Move toward the source PCB and visible component geometry."],
-      ["CLOSE-UP", "The STEP names include an ESP32-C3 SuperMini model, LEDs and passive packages. Their circuit behavior is unverified."],
-      ["TWO WATCHES", "Two instances of this same CAD design represent the intended left and right wearables."],
+      ["WATCH REVEAL", "Discover the wearable watch."],
+      ["EXTERIOR", "Explore the enclosure and its exterior details."],
+      ["ASSEMBLY", "Look inside the watch assembly."],
+      ["ELECTRONICS", "Explore the circuit board and internal components."],
+      ["CLOSE-UP", "Take a closer look at the electronics within."],
+      ["REASSEMBLED", "See the complete watch come together again."],
     ],
     note: "One exact duplicate solid is represented once in the web mesh. The supplied watch STEP does not include a separate strap. Separation paths are illustrative.",
   },
@@ -98,12 +98,11 @@ export function ProductStory({ kind }: { kind: CadKind }) {
       <span className="eyebrow"><b>{info.number}</b> / {info.eyebrow}</span>
       <h2>{info.title}</h2>
       <p>{info.intro}</p>
-      <span className="product-story__count">{info.count}</span>
     </div>
     <div className="product-story__layout">
       <div className="product-story__sticky">
         <div className="product-story__stage" onPointerDown={(event) => { if ((event.target as HTMLElement).closest(".product-story__controls")) return; pointer.current = event.clientX; event.currentTarget.setPointerCapture(event.pointerId); }} onPointerMove={onPointerMove} onPointerUp={() => { pointer.current = null; }} onPointerCancel={() => { pointer.current = null; }}>
-          <Suspense fallback={<div className="cad-viewer__placeholder"><img src={`/assets/${kind === "module" ? "tsi-module-hero" : "tsi-watch-hero"}.png`} alt="" /><span>PREPARING CAD VIEW</span></div>}>
+          <Suspense fallback={<div className="cad-viewer__placeholder"><img src={`/assets/${kind === "module" ? "tsi-module-hero" : "tsi-watch-hero"}.png`} alt="" /><span>LOADING PRODUCT</span></div>}>
             <CadProductViewer kind={kind} state={view} />
           </Suspense>
           <div className="product-story__stage-index" aria-live="off">0{active + 1} <span>/ 06</span></div>
@@ -111,25 +110,21 @@ export function ProductStory({ kind }: { kind: CadKind }) {
             <button onClick={() => { view.current.yaw += Math.PI / 2; }} aria-label={`Rotate ${kind}`}>ROTATE ↻</button>
             <button onClick={() => { view.current.zoom = Math.max(0.75, view.current.zoom - 0.15); setZoomLabel(Math.round(view.current.zoom * 100)); }} aria-label={`Zoom out ${kind}`}>−</button>
             <button onClick={() => { view.current.zoom = Math.min(1.5, view.current.zoom + 0.15); setZoomLabel(Math.round(view.current.zoom * 100)); }} aria-label={`Zoom in ${kind}`}>+</button>
-            <span>{zoomLabel}%</span>
+            <button onClick={() => { view.current.yaw = 0; view.current.zoom = 1; setZoomLabel(100); }} aria-label={`Reset ${kind} view`}>RESET</button><span>{zoomLabel}%</span>
           </div>
         </div>
         <div className="product-story__progress" aria-hidden="true"><span ref={progressFill} /></div>
-        <p className="product-story__source">SOURCE / {kind === "module" ? "TSI REV3.step" : "TSI Wrist Band.step"}</p>
         <div className="product-story__mobile-copy" aria-live="polite">
-          <span>0{active + 1} / 06</span>
           <h3>{info.stages[active][0]}</h3>
           <p>{info.stages[active][1]}</p>
         </div>
       </div>
       <div className="product-story__rail">
         {info.stages.map(([title, description], index) => <article key={title} ref={(node) => { articles.current[index] = node; }} className={active === index ? "is-active" : ""}>
-          <span>0{index + 1} / 06</span>
           <h3>{title}</h3>
           <p>{description}</p>
         </article>)}
       </div>
     </div>
-    <p className="product-story__note">{info.note}</p>
   </section>;
 }

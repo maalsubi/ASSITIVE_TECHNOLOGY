@@ -1,0 +1,19 @@
+{
+  "durationSeconds": 6,
+  "fps": 24,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "moduleScale": 0.1,
+  "watchScale": 0.1,
+  "inferredApertureCenter": [
+    -1.0093212127685547,
+    -0.785682201385498,
+    -0.005538542754948139
+  ],
+  "provisionalShaftRadiusMetres": 0.022,
+  "insertionDepth": "unverified",
+  "strap": "not present; not invented",
+  "grip": "existing carrying pose; ergonomic contact requires review"
+}

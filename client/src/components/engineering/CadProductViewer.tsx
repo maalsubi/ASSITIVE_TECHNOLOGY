@@ -97,11 +97,11 @@ export default function CadProductViewer({ kind, state }: { kind: CadKind; state
       element!.appendChild(renderer.domElement);
       renderer.domElement.setAttribute("aria-hidden", "true");
       const scene = new THREE.Scene();
-      scene.add(new THREE.HemisphereLight(0xdde9ff, 0x101014, 3));
+      scene.add(new THREE.HemisphereLight(0xdde9ff, 0xaab2bb, 3));
       const key = new THREE.DirectionalLight(0xffffff, 4.2);
       key.position.set(-5, 8, 8);
       scene.add(key);
-      const rim = new THREE.DirectionalLight(0xd82b37, 2.7);
+      const rim = new THREE.DirectionalLight(0xffffff, 1.8);
       rim.position.set(5, 2, -5);
       scene.add(rim);
       const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
@@ -109,7 +109,7 @@ export default function CadProductViewer({ kind, state }: { kind: CadKind; state
       scene.add(stage);
       const primary = new THREE.Group();
       stage.add(primary);
-      let secondary: THREE.Group | undefined;
+
       let parts: Part[] = [];
       let loaded = false;
       let width = 1, height = 1;
@@ -126,12 +126,6 @@ export default function CadProductViewer({ kind, state }: { kind: CadKind; state
       resize();
       new GLTFLoader().load(`/assets/${kind === "module" ? "tsi-rev3-cad" : "tsi-watch-cad"}.glb`, (gltf) => {
         if (disposed) { disposeScene(gltf.scene); return; }
-        if (kind === "watch") {
-          secondary = gltf.scene.clone(true);
-          secondary.scale.setScalar(5);
-          stage.add(secondary);
-          secondary.visible = false;
-        }
         for (const child of [...gltf.scene.children]) {
           const name = child.name.replaceAll("_", " ");
           const amount = travel[kind][name];
@@ -191,24 +185,17 @@ export default function CadProductViewer({ kind, state }: { kind: CadKind; state
             material.emissiveIntensity = board ? pose.board * 0.35 : detail ? pose.detail * 0.24 : 0;
           }
         }
-        const pair = kind === "watch" ? pose.pair : 0;
-        primary.scale.setScalar(kind === "watch" ? THREE.MathUtils.lerp(7, 5, pair) : 3.2);
-        primary.position.x = -1.65 * pair;
-        if (secondary) {
-          secondary.visible = pair > 0.01;
-          secondary.position.x = 1.65 * pair;
-          secondary.rotation.y = -0.18 - pose.yaw;
-          secondary.scale.setScalar(5 * pair);
-        }
+        primary.scale.setScalar(kind === "watch" ? 7 : 3.2);
+        primary.position.x = 0;
         stage.rotation.y = -0.32 + pose.yaw + state.current.yaw;
-        camera.position.set(2.3, pose.rise, pose.distance / state.current.zoom * (width / height < 0.8 ? 1.37 : 1));
+        camera.position.set(0, pose.rise, pose.distance / state.current.zoom * (width / height < 0.8 ? 1.37 : 1));
         camera.lookAt(0, pose.targetY, 0);
         renderer.render(scene, camera);
         element!.dataset.progress = display.toFixed(3);
         element!.dataset.separation = pose.separation.toFixed(3);
         element!.dataset.yaw = stage.rotation.y.toFixed(3);
         element!.dataset.zoom = state.current.zoom.toFixed(2);
-        element!.dataset.pair = pair.toFixed(3);
+        element!.dataset.pair = "0";
         element!.dataset.rendered = "true";
       }
       frame = requestAnimationFrame(render);
@@ -225,7 +212,7 @@ export default function CadProductViewer({ kind, state }: { kind: CadKind; state
   }, [kind, state]);
 
   const label = kind === "module" ? "Assistive module" : "Wearable watch";
-  return <div ref={host} className="cad-viewer" role="img" aria-label={`${label} from the supplied STEP assembly. Scroll through six stages or use the optional rotate and zoom controls.`}>
-    {status !== "ready" && <div className="cad-viewer__placeholder"><img src={`/assets/${kind === "module" ? "tsi-module-hero" : "tsi-watch-hero"}.png`} alt="" /><span>{status === "loading" ? `PREPARING ${label.toUpperCase()} CAD` : "3D VIEW UNAVAILABLE · CAD PREVIEW SHOWN"}</span></div>}
+  return <div ref={host} className="cad-viewer" role="img" aria-label={`${label} interactive product view. Scroll through six stages or use the optional rotate and zoom controls.`}>
+    {status !== "ready" && <div className="cad-viewer__placeholder"><img src={`/assets/${kind === "module" ? "tsi-module-hero" : "tsi-watch-hero"}.png`} alt="" /><span>{status === "loading" ? `PREPARING ${label.toUpperCase()}` : "3D VIEW UNAVAILABLE · PRODUCT IMAGE SHOWN"}</span></div>}
   </div>;
 }
