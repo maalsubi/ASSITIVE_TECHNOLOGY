@@ -1,0 +1,21 @@
+{
+  "stepCylinderEntity": "#16928",
+  "sourceCylinderRadiusMm": 12,
+  "sourceCylinderAxis": [
+    0.7071067690849304,
+    0.7071067690849304,
+    0.0
+  ],
+  "glbApertureCenter": [
+    -0.879311740398407,
+    -0.46945518255233765,
+    -0.005500259343534708
+  ],
+  "shaftRadiusMm": 11.8,
+  "shaftInsertionMm": 18,
+  "shaftFit": "provisional, no measured shaft supplied",
+  "addedAppearance": "photo-derived red face, wrist band, orange tab; not STEP geometry",
+  "originalCadVertices": "unchanged",
+  "durationSeconds": 7,
+  "fps": 24
+}

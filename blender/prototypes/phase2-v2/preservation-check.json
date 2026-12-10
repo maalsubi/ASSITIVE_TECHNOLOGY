@@ -1,0 +1,10 @@
+{
+  "unrelatedTrackedFilesChanged": [],
+  "originalStepSha256": {
+    "/Users/maal/M.Tech/TechoSpark/blender/cad/TSI-REV3.step": "750f32d3a4cbcace5b0169f941514019d490a7c1eb6d0a5d35fba68f2bec7342",
+    "/Users/maal/M.Tech/TechoSpark/blender/cad/TSI-Wrist-Band.step": "01c3171a6d47934c1d06cea12064b80308c39c75a7970ea7f75859bd5abb993c",
+    "/Users/maal/Downloads/TSI REV3.step": "750f32d3a4cbcace5b0169f941514019d490a7c1eb6d0a5d35fba68f2bec7342",
+    "/Users/maal/Downloads/TSI Wrist Band.step": "01c3171a6d47934c1d06cea12064b80308c39c75a7970ea7f75859bd5abb993c"
+  },
+  "logoSourceMatchesCopy": true
+}

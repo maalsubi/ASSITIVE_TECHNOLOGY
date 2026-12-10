@@ -10,8 +10,8 @@ export function Brand({ large = false }: { large?: boolean }) {
         </span>
       ) : (
         <img
-          src="/assets/tsi-logo.png"
-          alt="TSI"
+          src="/assets/tsi-logo-2026.jpg"
+          alt="Techo Spark Industries"
           onError={() => setMissing(true)}
         />
       )}

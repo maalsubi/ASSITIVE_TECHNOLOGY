@@ -1,0 +1,17 @@
+{
+  "frames": 480,
+  "fps": 24.0,
+  "duration": 20,
+  "resolution": [
+    1280,
+    720
+  ],
+  "codec": "H264",
+  "audio": "AAC, installed system voice Samantha",
+  "sampleFramesDecoded": [
+    1,
+    170,
+    330,
+    470
+  ]
+}

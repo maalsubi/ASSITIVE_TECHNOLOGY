@@ -42,3 +42,32 @@
   .system-story__direction button { font-size: 8px; padding: 12px 8px; }
 }
 @media (prefers-reduced-motion: reduce) { .system-story__watch { transition: none; } }
+
+/* Video presentation scoped to How It Works. */
+.system-story .tsi-demo { margin: 42px auto 0; max-width: 1280px; }
+.system-story .tsi-demo video,
+.system-story .tsi-demo__fallback img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #191d21; border-radius: 3px; }
+.system-story .tsi-demo video:focus-visible,
+.system-story .tsi-demo button:focus-visible,
+.system-story .tsi-demo__transcript summary:focus-visible { outline: 3px solid #a51e27; outline-offset: 5px; }
+.system-story .tsi-demo video::cue { background: rgb(15 19 23 / 95%); color: #fff; font-family: Arial, sans-serif; }
+.system-story .tsi-demo__caption { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding-top: 18px; color: #505760; font-size: 13px; line-height: 1.6; }
+.system-story .tsi-demo__caption > span:first-child { color: #20242a; font-weight: 600; }
+.system-story .tsi-demo__caption button { margin-left: auto; border: 1px solid #bdc2c8; border-radius: 3px; background: transparent; color: #20242a; padding: 10px 18px; min-height: 44px; cursor: pointer; font: inherit; }
+.system-story .tsi-demo__caption button:hover { border-color: #a51e27; color: #a51e27; }
+.system-story .tsi-demo__message:empty { display: none; }
+.system-story .tsi-demo__message { color: #a51e27; font-size: 14px; }
+.system-story .tsi-demo__fallback p { padding: 18px; background: #eef0f2; color: #20242a; }
+.system-story .tsi-demo__principle { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; max-width: 1280px; margin: 34px auto 0; padding-top: 26px; border-top: 1px solid #dce0e4; }
+.system-story .tsi-demo__principle p { color: #505760; font-size: 14px; line-height: 1.8; }
+.system-story .tsi-demo__principle strong { display: block; color: #a51e27; font-size: 11px; letter-spacing: .1em; }
+.system-story .tsi-demo__principle span { display: block; color: #20242a; font-weight: 600; font-size: 18px; }
+.system-story .tsi-demo__transcript { max-width: 1280px; margin: 30px auto 0; color: #414952; font-size: 14px; line-height: 1.8; }
+.system-story .tsi-demo__transcript summary { cursor: pointer; min-height: 44px; padding: 10px 0; color: #20242a; font-weight: 600; }
+.system-story .tsi-demo__transcript p { max-width: 850px; margin-top: 14px; }
+@media (max-width: 700px) {
+  .system-story .tsi-demo { margin-top: 28px; }
+  .system-story .tsi-demo__caption { gap: 12px; }
+  .system-story .tsi-demo__caption button { margin-left: 0; }
+  .system-story .tsi-demo__principle { grid-template-columns: 1fr; gap: 20px; }
+}
